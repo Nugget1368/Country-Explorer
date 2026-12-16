@@ -2,7 +2,7 @@ import { useSelector } from "react-redux";
 import UserForm from "../components/quiz/UserForm"
 import QuizList from "../components/quiz/QuizList"
 import QuizResult from "../components/quiz/QuizResult";
-import style from "./quiz.module.css"
+import style from "./Quiz.module.css"
 import ReturnBtn from "../components/buttons/ReturnBtn";
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
