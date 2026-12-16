@@ -52,7 +52,7 @@ const QuizList = () => {
     return (
         <article>
             <header>
-                <h3>Quiestion {index + 1}</h3>
+                <h3>Quiestion {index + 1}/{questions}</h3>
                 <h4>Which country is this?</h4>
             </header>
             {country &&
@@ -60,7 +60,7 @@ const QuizList = () => {
                     <img src={country.flag.url_png} alt={country.flag.description} />
                     <div>
                         <label htmlFor="answer">Answer</label>
-                        <input ref={inputRef} placeholder="Country" type="text" name="answer" id="answer" value={answer} onChange={(e) => setAnswer(e.target.value)} />
+                        <input ref={inputRef} autoFocus placeholder="Country" type="text" name="answer" id="answer" value={answer} onChange={(e) => setAnswer(e.target.value)} />
                     </div>
                     {showNext &&
                         <div className={isCorrect ? "correct green" : "incorrect red"}>
