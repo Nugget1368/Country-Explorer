@@ -17,7 +17,7 @@ const QuizList = () => {
     useEffect(() => {
         if (index > 0) {
             //Remove Country from list to avoid dublicates
-            dispatch(removeCountry(country.name.common));
+            dispatch(removeCountry(country.names.common));
         }
         dispatch(setCountry());
         resetStates();
@@ -32,7 +32,7 @@ const QuizList = () => {
 
     const handleClick = () => {
         // Check if answer is correct
-        if (answer.toLowerCase().trim() === country.name.common.toLowerCase()) {
+        if (answer.toLowerCase().trim() === country.names.common.toLowerCase()) {
             dispatch(updateScore());
             setIsCorrect(true);
         }
@@ -57,7 +57,7 @@ const QuizList = () => {
             </header>
             {country &&
                 <>
-                    <img src={country.flags.png} alt={country.flags.alt} />
+                    <img src={country.flag.url_png} alt={country.flag.description} />
                     <div>
                         <label htmlFor="answer">Answer</label>
                         <input ref={inputRef} placeholder="Country" type="text" name="answer" id="answer" value={answer} onChange={(e) => setAnswer(e.target.value)} />
@@ -65,7 +65,7 @@ const QuizList = () => {
                     {showNext &&
                         <div className={isCorrect ? "correct green" : "incorrect red"}>
                             {isCorrect ? <h5><strong>Correct</strong></h5> : <h5><strong>Incorrect</strong></h5>}
-                            <h6>Correct answer: {country.name.common}</h6>
+                            <h6>Correct answer: {country.names.common}</h6>
                         </div>
                     }
                     {showNext ?

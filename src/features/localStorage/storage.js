@@ -8,7 +8,7 @@ export class MyLocalStorage {
 
     static saveCountry = (country) => {
         let savedCountries = this.getSavedCountries();
-        let countryExists = savedCountries.find((c) => c.name.common === country.name.common);
+        let countryExists = savedCountries.find((c) => c.names.common === country.names.common);
         if (countryExists) {
             return false;
         }
@@ -21,13 +21,13 @@ export class MyLocalStorage {
 
     static getCountry = (name) => {
         let savedCountries = this.getSavedCountries();
-        let country = savedCountries.find((c) => c.name.common === name);
+        let country = savedCountries.find((c) => c.names.common === name);
         return country || false;
     };
 
     static removeCountry = (name) => {
         let savedCountries = this.getSavedCountries();
-        let newList = savedCountries.filter((c) => c.name.common !== name);
+        let newList = savedCountries.filter((c) => c.names.common !== name);
         localStorage.setItem(SAVED_COUNTRIES_KEY, JSON.stringify(newList));
         return true;
     };
