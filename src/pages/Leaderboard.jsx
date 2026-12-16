@@ -1,4 +1,4 @@
-import LeaderboardList from "../components/quiz/leaderboardList"
+import LeaderboardList from "../components/quiz/LeaderboardList.jsx"
 import ReturnBtn from "../components/buttons/ReturnBtn"
 
 const Leaderboard = () => {
