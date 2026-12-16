@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux"
-import LeaderboardList from "./leaderboardList.jsx";
+import LeaderboardList from "./LeaderboardList.jsx";
 import RestartQuizBtn from "../buttons/RestartQuizBtn.jsx";
 import { useDispatch } from "react-redux";
 import { resetStates as resetStatesRegion } from "../../features/region/regionSlice.js";
