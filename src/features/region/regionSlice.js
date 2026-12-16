@@ -1,14 +1,24 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+const API_URL = import.meta.env.VITE_API_URL;
+const API_KEY = import.meta.env.VITE_API_KEY;
 
 export const fetchRegion = createAsyncThunk(
     "region/fetchRegion",
     async (region) => {
         try {
             const response = await fetch(
-                `https://restcountries.com/v3.1/region/${region}?fields=name,flags`
+                `${API_URL}/region/${region}?response_fields=names.common,flag.description,flag.url_png,flag.emoji`,
+                {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${API_KEY}`
+                    }
+                }
             );
             return response.json();
-        } catch {
+        } catch (e) {
+            console.error("Error fetching Region:", e);
             return [];
         }
     }
@@ -19,7 +29,14 @@ export const fetchCountry = createAsyncThunk(
     async (country) => {
         try {
             const response = await fetch(
-                `https://restcountries.com/v3.1/name/${country}?fields=name,capital,currencies,flags,population,region,maps`
+                `${API_URL}/names.common/${country}?response_fields=names.common,capitals.name,currencies,flag.description,flag.url_png,flag.emoji,population,region,links.google_maps`,
+                {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${API_KEY}`
+                    }
+                }
             );
             return response.json();
         } catch {
@@ -52,7 +69,7 @@ const regionSlice = createSlice({
             state.status = "succeeded";
         },
         removeCountry: (state, action) => {
-            state.countries = state.countries.filter(country => country.name.common !== action.payload);
+            state.countries = state.countries.filter(country => country.names.common !== action.payload);
         },
         resetCountry: (state) => {
             state.country = null;
@@ -71,7 +88,7 @@ const regionSlice = createSlice({
             })
             .addCase(fetchRegion.fulfilled, (state, action) => {
                 state.status = "succeeded";
-                state.countries = action.payload;
+                state.countries = action.payload.data.objects;
             })
             .addCase(fetchRegion.rejected, (state, action) => {
                 state.status = "failed";
@@ -82,7 +99,7 @@ const regionSlice = createSlice({
             })
             .addCase(fetchCountry.fulfilled, (state, action) => {
                 state.status = "succeeded";
-                state.country = action.payload[0];
+                state.country = action.payload.data.objects[0];
             })
             .addCase(fetchCountry.rejected, (state, action) => {
                 state.status = "failed";

@@ -27,7 +27,7 @@ const Country = () => {
     }
 
     const removeCountry = () => {
-        let request = MyLocalStorage.removeCountry(country.name.common);
+        let request = MyLocalStorage.removeCountry(country.names.common);
         if (request) {
             setInStorage(false)
         }
@@ -43,18 +43,18 @@ const Country = () => {
                     <article>
                         <div className="row">
                             <header>
-                                <img src={country.flags?.png} alt={country.flags?.alt} />
+                                <img src={country.flag?.url_png} alt={country.flag?.description} />
                             </header>
                             <div className="column">
-                                <h2>{country.name?.common}</h2>
+                                <h2>{country.names?.common}</h2>
                                 <p><strong>Currencies:</strong> {
                                     Object.keys(country.currencies).map((currency) => (
                                         <span key={currency}>{country.currencies[currency].name} ({country.currencies[currency].symbol})</span>
                                     ))
                                 }</p>
-                                <p><strong>Capital:</strong> {country.capital}</p>
+                                <p><strong>Capital:</strong> {country.capitals[0]?.name}</p>
                                 <p><strong>Population:</strong> {country.population} people</p>
-                                <a className="btn btn-secondary material-symbols-outlined" href={country.maps?.googleMaps} target="_blank">map_search</a>
+                                <a className="btn btn-secondary material-symbols-outlined" href={country.links?.google_maps} target="_blank">map_search</a>
                             </div>
                         </div>
                         {inStorage ? <button className="btn btn-secondary" onClick={removeCountry}>Remove</button>
