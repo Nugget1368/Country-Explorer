@@ -6,7 +6,6 @@ export const fetchRegion = createAsyncThunk(
     "region/fetchRegion",
     async (region) => {
         try {
-            //Före: `${apiUrl}/region/${region}?fields=name,flag`
             const response = await fetch(
                 `${API_URL}/region/${region}?response_fields=names.common,flag.description,flag.url_png,flag.emoji`,
                 {
@@ -25,8 +24,6 @@ export const fetchRegion = createAsyncThunk(
     }
 );
 
-///TODO: Kan uppstå error här.
-/// Skicka request som följande: https://api.restcountries.com/countries/v5/names.common/sweden?response_fields=names.common,capitals,flag,currencies,population,region,links.google_maps
 export const fetchCountry = createAsyncThunk(
     "country/fetchCountry",
     async (country) => {
